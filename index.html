@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Проверка ресурса руководителя</title>
+  <meta name="description" content="A quick, privacy-forward executive readiness check (self-report + 3-min vigilance test)." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">MV</div>
+      <div>
+        <div class="title">Проверка ресурса руководителя</div>
+        <div class="subtitle">≈5 минут • приватно • относительно вашей базы</div>
+      </div>
+    </div>
+    <button id="installBtn" class="ghost" hidden>Установить</button>
+  </header>
+
+  <main class="container">
+    <section id="screenHome" class="card screen active">
+      <h1>Быстрая проверка перед важными решениями</h1>
+      <p class="muted">
+        Это <strong>не медицинский</strong> инструмент и ничего не диагностирует. Он помогает заметить
+        ежедневный риск ошибок из‑за усталости/стресса и подсказывает практические шаги.
+      </p>
+
+      <div class="grid2">
+        <button class="primary" id="startBtn">Начать (≈5 минут)</button>
+        <button class="secondary" id="viewHistoryBtn">История и база</button>
+      </div>
+
+      <details class="disclaimer">
+        <summary>Приватность и данные</summary>
+        <p>
+          По умолчанию все результаты сохраняются <strong>только на вашем устройстве</strong> (локально).
+          Вы можете экспортировать или удалить данные в любой момент.
+        </p>
+      </details>
+    </section>
+
+    <section id="screenCheckin" class="card screen">
+      <h2>1) Чек‑ин NASA‑TLX (≈60–90 секунд)</h2>
+      <p class="muted">Оцените нагрузку за последние 30–60 минут. Шкала 0–100.</p>
+
+      <div class="field">
+        <label for="tlx_mental">Умственная загрузка</label>
+        <input type="range" id="tlx_mental" min="0" max="100" value="45" />
+        <div class="row">
+          <span class="muted small">Низко</span>
+          <strong id="tlx_mental_val">45</strong>
+          <span class="muted small">Очень высоко</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tlx_physical">Физическая нагрузка</label>
+        <input type="range" id="tlx_physical" min="0" max="100" value="15" />
+        <div class="row">
+          <span class="muted small">Низко</span>
+          <strong id="tlx_physical_val">15</strong>
+          <span class="muted small">Очень высоко</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tlx_temporal">Давление времени</label>
+        <input type="range" id="tlx_temporal" min="0" max="100" value="45" />
+        <div class="row">
+          <span class="muted small">Нет</span>
+          <strong id="tlx_temporal_val">45</strong>
+          <span class="muted small">Сильное</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tlx_performance">Производительность <span class="muted small">(0 — плохо, 100 — отлично)</span></label>
+        <input type="range" id="tlx_performance" min="0" max="100" value="65" />
+        <div class="row">
+          <span class="muted small">Плохо</span>
+          <strong id="tlx_performance_val">65</strong>
+          <span class="muted small">Отлично</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tlx_effort">Уровень усилий, чтобы продолжать</label>
+        <input type="range" id="tlx_effort" min="0" max="100" value="45" />
+        <div class="row">
+          <span class="muted small">Легко</span>
+          <strong id="tlx_effort_val">45</strong>
+          <span class="muted small">Очень трудно</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tlx_frustration">Разочарование/Раздражение</label>
+        <input type="range" id="tlx_frustration" min="0" max="100" value="25" />
+        <div class="row">
+          <span class="muted small">Нет</span>
+          <strong id="tlx_frustration_val">25</strong>
+          <span class="muted small">Сильное</span>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <button class="secondary" data-nav="home">Назад</button>
+        <button class="primary" id="toPvtBtn">Далее → 3‑мин. внимательность</button>
+      </div>
+
+      <p class="muted small">
+        Итог NASA‑TLX считается как среднее по 6 шкалам; «Производительность» учитывается в обратном направлении (ниже = хуже → выше вклад в нагрузку).
+      </p>
+    </section>
+
+    <section id="screenPvt" class="card screen">
+      <h2>2) 3 минуты внимательности (PVT‑стиль)</h2>
+      <p class="muted">
+        Нажимайте как можно быстрее, когда появляется круг. Интервалы случайные (2–10 с). Важно не ошибаться.
+      </p>
+
+      <div class="pvtPanel" aria-live="polite">
+        <div class="pvtTop">
+          <div><span class="muted small">Время</span><div class="big" id="timer">3:00</div></div>
+          <div><span class="muted small">Попытки</span><div class="big" id="trials">0</div></div>
+          <div><span class="muted small">Провалы</span><div class="big" id="lapses">0</div></div>
+        </div>
+
+        <button id="pvtTarget" class="pvtTarget" disabled>
+          <div class="stimWrap" aria-hidden="true">
+            <div id="stimCircle" class="stimCircle hidden"></div>
+          </div>
+          <span id="pvtState">Нажмите «Начать тест»</span>
+        </button>
+
+        <div class="grid2">
+          <button class="secondary" id="cancelPvtBtn">Отмена</button>
+          <button class="primary" id="startPvtBtn">Начать тест</button>
+        </div>
+
+        <p class="muted small">
+          «Провал» — реакция ≥ 500 мс. Смысл — сравнение с вашей личной базой.
+        </p>
+
+        <p class="muted small backlink">
+          <a href="https://vinogradovcoach.ru/" target="_blank" rel="noopener noreferrer">Вернуться на сайт Виноградова Михаила</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="screenResults" class="card screen">
+      <h2>Снимок готовности</h2>
+      <div id="scoreSummary" class="summary"></div>
+
+      <div class="card inner">
+        <h3>Что делать дальше (практично)</h3>
+        <ul id="actionsList" class="actions"></ul>
+      </div>
+
+      <div class="grid3">
+        <button class="secondary" id="saveBtn">Сохранить</button>
+        <button class="secondary" id="exportBtn">Экспорт JSON</button>
+        <button class="primary" data-nav="home">Готово</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <details>
+        <summary>Заметки о методе (для прозрачности)</summary>
+        <p class="muted">
+          Приложение использует (1) короткие самооценки и (2) короткий тест внимательности/реакции.
+          На телефоне время реакции зависит от устройства, поэтому интерпретация — по вашим трендам.
+        </p>
+      </details>
+    </section>
+
+    <section id="screenHistory" class="card screen">
+      <h2>История и база</h2>
+      <p class="muted">База считается по последним 10 сохранённым сессиям на этом устройстве.</p>
+
+      <div class="card inner">
+        <div id="baselineBox" class="muted"></div>
+      </div>
+
+      <div class="card inner">
+        <div class="row between">
+          <h3>Сохранённые сессии</h3>
+          <button class="ghost" id="deleteAllBtn">Удалить всё</button>
+        </div>
+        <div id="historyList" class="history"></div>
+      </div>
+
+      <div class="grid2">
+        <button class="secondary" data-nav="home">Назад</button>
+        <button class="secondary" id="recalcBaselineBtn">Пересчитать базу</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="muted small">
+      Прототип PWA • хранение локально • v0.2
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
